@@ -251,9 +251,9 @@
       opacity: 0.92;
     }
 
-    .step-num.blue { background-color: #1e3a5f; }
-    .step-num.teal { background-color: #0d9488; }
-    .step-num.amber { background-color: #d97706; }
+    .step-num.blue,
+    .step-num.teal,
+    .step-num.amber { background-color: #1e3a5f; }
 
     .step-title-wrap {
       padding: 10px 12px;
@@ -428,7 +428,14 @@
       font-size: 13.5px !important;
       font-weight: 700 !important;
       text-align: center;
-      border-width: 2px !important;
+      border: 1.5px solid #cbd5e1 !important;
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+
+    .participant-name-input:focus {
+      border-color: #1e3a5f !important;
+      background-color: #ffffff !important;
     }
 
     .step-hint {
@@ -482,7 +489,7 @@
     .assign-item-price {
       font-size: 13px;
       font-weight: 800;
-      color: #059669;
+      color: #1e3a5f;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
@@ -505,9 +512,9 @@
     }
 
     .btn-mini-edit {
-      background-color: #fef9c3;
-      border: 1px solid #fde047;
-      color: #a16207;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
     }
 
     .btn-mini-del {
@@ -560,7 +567,9 @@
     }
 
     .owner-chip.active {
-      color: #0f172a;
+      background-color: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #ffffff;
     }
 
     .split-note {
@@ -1040,7 +1049,7 @@
     let copyTimer = null;
 
     // State Mode Per Menu (Langkah 02 & 03)
-    let participants = ['Orang 1', 'Orang 2'];
+    let participants = ['', ''];
     let menuItems = []; // [{ name, price, owners: [0, 1] }]
     let editingItemIdx = null;
     let scannedMerchant = null;
@@ -1218,15 +1227,11 @@
       grid.innerHTML = '';
 
       participants.forEach((name, idx) => {
-        const c = getPersonColor(idx);
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'participant-name-input';
         input.value = name;
         input.placeholder = `Orang ${idx + 1}`;
-        input.style.borderColor = c.border;
-        input.style.backgroundColor = c.bg;
-        input.style.color = c.text;
         input.addEventListener('input', (e) => {
           participants[idx] = e.target.value;
           updateChipLabelsOnly(idx);
@@ -1256,7 +1261,7 @@
     });
 
     document.getElementById('partPlusBtn').addEventListener('click', () => {
-      participants.push(`Orang ${participants.length + 1}`);
+      participants.push('');
       renderParticipants();
       renderAssignItems();
     });
@@ -1306,11 +1311,7 @@
 
         const chipsHtml = participants.map((_, pIdx) => {
           const isActive = item.owners.includes(pIdx);
-          const c = getPersonColor(pIdx);
-          const style = isActive
-            ? `border-color:${c.border}; background-color:${c.bg}; color:${c.text};`
-            : '';
-          return `<button type="button" class="owner-chip ${isActive ? 'active' : ''}" data-person="${pIdx}" style="${style}" onclick="toggleItemOwner(${idx}, ${pIdx})">${escapeHtml(getPersonLabel(pIdx))}</button>`;
+          return `<button type="button" class="owner-chip ${isActive ? 'active' : ''}" data-person="${pIdx}" onclick="toggleItemOwner(${idx}, ${pIdx})">${escapeHtml(getPersonLabel(pIdx))}</button>`;
         }).join('');
 
         const splitNote = item.owners.length > 1
@@ -1747,7 +1748,7 @@
         billInput.value = '';
         peopleInput.value = 2;
       } else {
-        participants = ['Orang 1', 'Orang 2'];
+        participants = ['', ''];
         menuItems = [];
         editingItemIdx = null;
         scannedMerchant = null;
