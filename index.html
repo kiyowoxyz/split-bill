@@ -42,7 +42,7 @@
 
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background-color: #ffffff;
       border-radius: 20px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
@@ -98,36 +98,30 @@
     }
 
     /* Banner Error & Info Inline */
-    .error-banner {
+    .error-banner,
+    .info-banner {
       display: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .error-banner {
       background-color: #fef2f2;
       border: 1px solid #fecaca;
       color: #b91c1c;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-
-    .error-banner.show {
-      display: block;
     }
 
     .info-banner {
-      display: none;
       background-color: #ecfdf5;
       border: 1px solid #a7f3d0;
       color: #065f46;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      line-height: 1.4;
     }
 
+    .error-banner.show,
     .info-banner.show {
       display: block;
     }
@@ -142,26 +136,6 @@
       font-weight: 700;
       color: #334155;
       margin-bottom: 6px;
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .label-row label {
-      margin-bottom: 0;
-    }
-
-    .tax-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1e3a5f;
-      background-color: #e2e8f0;
-      padding: 2px 8px;
-      border-radius: 999px;
     }
 
     input[type="text"],
@@ -235,65 +209,88 @@
       font-weight: 700;
     }
 
-    /* Pajak & Service */
-    .tax-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .tax-btn {
-      padding: 10px 4px;
-      border: 1.5px solid #cbd5e1;
+    /* ==============================
+       STEP CARDS (MODE PER MENU)
+       ============================== */
+    .step-card {
       background-color: #ffffff;
-      color: #334155;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tax-btn.active {
-      background-color: #1e3a5f;
-      border-color: #1e3a5f;
-      color: #ffffff;
-    }
-
-    .tax-custom-input {
-      padding: 10px 6px !important;
-      font-size: 13px !important;
-      text-align: center;
-      font-weight: 700;
-      border-radius: 10px !important;
-    }
-
-    /* Kotak Scan Struk */
-    .scan-box {
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1.5px dashed #1e3a5f;
-      border-radius: 14px;
-      padding: 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
       margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    .scan-top {
+    .step-header {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .step-num {
+      width: 68px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .step-num .num {
+      font-size: 19px;
+      line-height: 1.05;
+    }
+
+    .step-num .lbl {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+
+    .step-num.blue { background-color: #1e3a5f; }
+    .step-num.teal { background-color: #0d9488; }
+    .step-num.amber { background-color: #d97706; }
+
+    .step-title-wrap {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .step-title-wrap strong {
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .step-title-wrap small {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    .step-body {
+      padding: 14px 12px;
+    }
+
+    /* LANGKAH 01: Scan Struk */
+    .scan-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .scan-info strong {
-      display: block;
-      font-size: 13px;
-      color: #1e3a5f;
-    }
-
-    .scan-info small {
-      display: block;
-      font-size: 11.5px;
+    .scan-row small {
+      font-size: 12px;
       color: #64748b;
-      margin-top: 2px;
+      line-height: 1.4;
     }
 
     .btn-scan {
@@ -304,7 +301,7 @@
       background-color: #1e3a5f;
       color: #ffffff;
       border: none;
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 700;
@@ -357,6 +354,8 @@
       align-items: center;
       gap: 10px;
       margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
     }
 
     .scan-preview-row.show {
@@ -364,129 +363,231 @@
     }
 
     .scan-thumb {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       flex-shrink: 0;
     }
 
-    /* Panel Review Hasil Scan */
-    .review-panel {
-      display: none;
-      background-color: #ffffff;
-      border: 1.5px solid #1e3a5f;
-      border-radius: 14px;
-      padding: 12px;
+    .scan-merchant-meta {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* LANGKAH 02: Siapa yang ikut? */
+    .stepper-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
       margin-bottom: 14px;
     }
 
-    .review-panel.show {
-      display: block;
-    }
-
-    .review-header {
-      display: flex;
-      justify-content: space-between;
+    .stepper-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
-    .review-header strong {
-      font-size: 13.5px;
-      color: #1e3a5f;
+    .stepper-btn:active {
+      background-color: #f1f5f9;
     }
 
-    .review-meta {
-      background-color: #f8fafc;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: #475569;
-      margin-bottom: 10px;
-      line-height: 1.5;
+    .stepper-count {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      min-width: 36px;
+      text-align: center;
     }
 
-    .review-item {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 9px;
-      margin-bottom: 8px;
-    }
-
-    .review-item-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .review-item-top input {
-      padding: 8px 9px;
-      font-size: 12.5px;
-      border-radius: 8px;
-    }
-
-    .chip-group {
+    .participants-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-      align-items: center;
-    }
-
-    .chip-label {
-      font-size: 11px;
-      color: #64748b;
-      font-weight: 600;
-      margin-right: 2px;
-    }
-
-    .person-chip {
-      border: 1px solid #cbd5e1;
-      background-color: #ffffff;
-      color: #475569;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .person-chip.active {
-      background-color: #1e3a5f;
-      border-color: #1e3a5f;
-      color: #ffffff;
-    }
-
-    .review-actions {
-      display: flex;
+      justify-content: center;
       gap: 8px;
+    }
+
+    .participant-name-input {
+      width: 128px !important;
+      padding: 8px 10px !important;
+      border-radius: 10px !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      text-align: center;
+      border-width: 2px !important;
+    }
+
+    .step-hint {
+      font-size: 11.5px;
+      color: #64748b;
+      text-align: center;
       margin-top: 10px;
     }
 
-    .btn-link-close {
-      border: none;
-      background: transparent;
-      color: #64748b;
+    /* LANGKAH 03: Bagi item */
+    .assign-hint {
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 2px 6px;
+      color: #64748b;
+      margin-bottom: 10px;
+      line-height: 1.4;
     }
 
-    .btn-tiny {
-      border: 1px dashed #1e3a5f;
-      background: transparent;
-      color: #1e3a5f;
-      border-radius: 999px;
-      padding: 3px 9px;
+    .items-head {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .assign-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      align-items: center;
+    }
+
+    .assign-row:last-child {
+      border-bottom: none;
+    }
+
+    .assign-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .assign-item-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: #059669;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .assign-item-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .btn-mini-edit,
+    .btn-mini-del,
+    .btn-mini-save,
+    .btn-mini-cancel {
+      padding: 4px 9px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-mini-edit {
+      background-color: #fef9c3;
+      border: 1px solid #fde047;
+      color: #a16207;
+    }
+
+    .btn-mini-del {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+    }
+
+    .btn-mini-save {
+      background-color: #1e3a5f;
+      border: 1px solid #1e3a5f;
+      color: #ffffff;
+    }
+
+    .btn-mini-cancel {
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+
+    .assign-edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .assign-edit-box input {
+      padding: 7px 9px !important;
+      font-size: 12.5px !important;
+      border-radius: 8px !important;
+    }
+
+    .owner-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .owner-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .owner-chip.active {
+      color: #0f172a;
+    }
+
+    .split-note {
+      width: 100%;
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .empty-items {
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .btn-add-small {
+      width: 100%;
+      padding: 9px;
+      border: 1.5px dashed #94a3b8;
+      background: transparent;
+      color: #475569;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
     }
 
     /* Kotak Info Rekening (Multi Bank / E-Wallet) */
@@ -569,22 +670,6 @@
       width: 17px;
       height: 17px;
       display: block;
-    }
-
-    .btn-item-del {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 34px;
-      border-radius: 8px;
-      border: none;
-      background-color: #fee2e2;
-      color: #dc2626;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
     /* Tombol Aksi Utama */
@@ -721,72 +806,6 @@
       display: block;
     }
 
-    /* Mode Per Menu / Orang */
-    .person-card {
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      background-color: #f8fafc;
-    }
-
-    .person-header {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      align-items: center;
-    }
-
-    .person-name-input {
-      font-weight: 700;
-      padding: 9px 12px;
-      font-size: 14px;
-    }
-
-    /* Proporsional Baris Menu & Harga */
-    .item-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-
-    .item-row.has-delete {
-      grid-template-columns: 1.4fr 1fr auto;
-    }
-
-    .item-row input {
-      padding: 9px 11px;
-      font-size: 13px;
-      border-radius: 10px;
-    }
-
-    .item-price-input {
-      text-align: left;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn-add-small {
-      width: 100%;
-      padding: 8px;
-      border: 1.5px dashed #94a3b8;
-      background: transparent;
-      color: #475569;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .btn-add-person {
-      padding: 10px;
-      border-color: #1e3a5f;
-      color: #1e3a5f;
-      margin-bottom: 16px;
-    }
-
     .hidden {
       display: none;
     }
@@ -826,69 +845,89 @@
       </div>
     </div>
 
-    <!-- MODE 2: PER MENU / ORANG -->
+    <!-- MODE 2: PER MENU / ORANG (ALUR 3 LANGKAH) -->
     <div id="modeItemized" class="hidden">
-      <!-- Scan Struk Otomatis -->
-      <div class="scan-box">
-        <div class="scan-top">
-          <div class="scan-info">
-            <strong>Scan Struk Otomatis</strong>
-            <small>Foto/upload struk untuk isi menu &amp; harga</small>
+      <!-- LANGKAH 01: SCAN STRUK -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num blue">
+            <span class="num">01</span>
+            <span class="lbl">LANGKAH</span>
           </div>
-          <input type="file" id="receiptInput" accept="image/*" class="hidden" />
-          <button type="button" class="btn-scan" id="scanTriggerBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-              <circle cx="12" cy="13" r="4"></circle>
-            </svg>
-            <span id="scanBtnLabel">Foto / Upload</span>
+          <div class="step-title-wrap">
+            <strong>Scan struk</strong>
+            <small>Foto atau upload struk untuk isi item otomatis</small>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="scan-row">
+            <small>Daftar makanan, minuman &amp; harga akan langsung masuk ke Langkah 03.</small>
+            <input type="file" id="receiptInput" accept="image/*" class="hidden" />
+            <button type="button" class="btn-scan" id="scanTriggerBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span id="scanBtnLabel">Foto / Upload</span>
+            </button>
+          </div>
+          <div class="scan-status" id="scanStatus">
+            <div class="spinner"></div>
+            <span id="scanStatusText">Memproses foto struk...</span>
+          </div>
+          <div class="scan-preview-row" id="scanPreviewRow">
+            <img id="scanPreviewImg" class="scan-thumb" alt="Preview struk" />
+            <div class="scan-merchant-meta" id="scanPreviewText"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGKAH 02: SIAPA YANG IKUT? -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num teal">
+            <span class="num">02</span>
+            <span class="lbl">LANGKAH</span>
+          </div>
+          <div class="step-title-wrap">
+            <strong>Siapa yang ikut?</strong>
+            <small>Tambahkan nama semua yang patungan</small>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="stepper-center">
+            <button type="button" class="stepper-btn" id="partMinusBtn" aria-label="Kurangi orang">−</button>
+            <span class="stepper-count" id="partCount">2</span>
+            <button type="button" class="stepper-btn" id="partPlusBtn" aria-label="Tambah orang">+</button>
+          </div>
+          <div class="participants-grid" id="participantsGrid"></div>
+          <div class="step-hint">Ketik nama teman-teman biar split-nya jelas.</div>
+        </div>
+      </div>
+
+      <!-- LANGKAH 03: BAGI ITEM -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num amber">
+            <span class="num">03</span>
+            <span class="lbl">LANGKAH</span>
+          </div>
+          <div class="step-title-wrap">
+            <strong>Bagi item</strong>
+            <small>Ketuk nama untuk assign!</small>
+          </div>
+        </div>
+        <div class="step-body">
+          <p class="assign-hint">Ketuk nama untuk assign ke sebuah item, ketuk lagi untuk menghapus. Bisa pilih lebih dari 1 orang kalau patungan bareng.</p>
+          <div class="items-head">
+            <span>Item</span>
+            <span>Siapa Bayar?</span>
+          </div>
+          <div id="assignItemsList"></div>
+          <button type="button" class="btn-add-small" style="border-color:#1e3a5f; color:#1e3a5f;" id="addItemBtn">
+            + Tambah Item Manual
           </button>
         </div>
-        <div class="scan-status" id="scanStatus">
-          <div class="spinner"></div>
-          <span id="scanStatusText">Memproses foto struk...</span>
-        </div>
-        <div class="scan-preview-row" id="scanPreviewRow">
-          <img id="scanPreviewImg" class="scan-thumb" alt="Preview struk" />
-          <small id="scanPreviewText" style="color:#475569; font-size:12px;"></small>
-        </div>
-      </div>
-
-      <!-- Panel Review Hasil Scan -->
-      <div class="review-panel" id="reviewPanel">
-        <div class="review-header">
-          <strong id="reviewTitle">Hasil Baca Struk</strong>
-          <button type="button" class="btn-link-close" id="closeReviewBtn">Tutup</button>
-        </div>
-        <div class="review-meta" id="reviewMeta"></div>
-        <div id="reviewItemsList"></div>
-        <button type="button" class="btn-add-small" style="border-color:#1e3a5f; color:#1e3a5f;" id="addReviewItemBtn">
-          + Tambah Baris Menu
-        </button>
-        <div class="review-actions">
-          <button type="button" class="btn-primary" id="applyScanBtn">Terapkan ke Perhitungan</button>
-          <button type="button" class="btn-reset" id="cancelScanBtn">Batal</button>
-        </div>
-      </div>
-
-      <div id="peopleList"></div>
-      <button type="button" class="btn-add-small btn-add-person" onclick="addPerson()">
-        + Tambah Orang
-      </button>
-    </div>
-
-    <!-- Pajak & Service (Dipakai Kedua Mode) -->
-    <div class="form-group">
-      <div class="label-row">
-        <label for="customTaxInput">Pajak &amp; Service</label>
-        <span class="tax-badge" id="activeTaxBadge">10%</span>
-      </div>
-      <div class="tax-grid">
-        <button type="button" class="tax-btn" data-tax="0">0%</button>
-        <button type="button" class="tax-btn active" data-tax="10">10%</button>
-        <button type="button" class="tax-btn" data-tax="11">11%</button>
-        <button type="button" class="tax-btn" data-tax="15">15%</button>
-        <input type="number" id="customTaxInput" class="tax-custom-input" inputmode="decimal" min="0" max="100" step="0.5" placeholder="%" aria-label="Pajak custom dalam persen" />
       </div>
     </div>
 
@@ -927,6 +966,15 @@
       'GoPay', 'OVO', 'DANA', 'ShopeePay', 'LinkAja'
     ];
 
+    const PERSON_COLORS = [
+      { border: '#ec4899', bg: '#fdf2f8', text: '#9d174d' },
+      { border: '#16a34a', bg: '#f0fdf4', text: '#166534' },
+      { border: '#2563eb', bg: '#eff6ff', text: '#1e40af' },
+      { border: '#d97706', bg: '#fffbeb', text: '#92400e' },
+      { border: '#7c3aed', bg: '#f5f3ff', text: '#5b21b6' },
+      { border: '#0891b2', bg: '#ecfeff', text: '#155e75' }
+    ];
+
     const TRASH_SVG = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="3 6 5 6 21 6"></polyline>
@@ -938,24 +986,18 @@
     `;
 
     let currentMode = 'equal';
-    let selectedTax = 10;
     let latestMessage = '';
     let copyTimer = null;
 
-    // Default nama orang dikosongkan agar pengguna bisa langsung mengetik tanpa menghapus "Orang 1"
-    let itemizedPeople = [
-      { name: '', items: [{ name: '', price: '' }] },
-      { name: '', items: [{ name: '', price: '' }] }
-    ];
+    // State Mode Per Menu (Langkah 02 & 03)
+    let participants = ['Orang 1', 'Orang 2'];
+    let menuItems = []; // [{ name, price, owners: [0, 1] }]
+    let editingItemIdx = null;
+    let scannedMerchant = null;
 
     let paymentAccounts = [
       { bank: '', number: '', holder: '' }
     ];
-
-    // State hasil scan struk
-    let scannedReceipt = null;
-    let reviewItems = [];
-    let reviewPeopleNames = ['Orang 1', 'Orang 2'];
 
     const formatRp = (num) => 'Rp ' + Math.round(num).toLocaleString('id-ID');
 
@@ -974,7 +1016,15 @@
       return div.innerHTML;
     }
 
-    // Pesan error & info inline (pengganti alert)
+    function getPersonColor(idx) {
+      return PERSON_COLORS[idx % PERSON_COLORS.length];
+    }
+
+    function getPersonLabel(idx) {
+      return (participants[idx] || '').trim() || `Orang ${idx + 1}`;
+    }
+
+    // Pesan error & info inline
     const errorBanner = document.getElementById('errorBanner');
     const infoBanner = document.getElementById('infoBanner');
     function showError(msg) {
@@ -1003,18 +1053,14 @@
             return;
           }
         }
-      } catch (e) {
-        // Abaikan jika localStorage diblokir browser
-      }
+      } catch (e) {}
       paymentAccounts = [{ bank: '', number: '', holder: '' }];
     }
 
     function saveAccounts() {
       try {
         localStorage.setItem('sb_accounts_v2', JSON.stringify(paymentAccounts));
-      } catch (e) {
-        // Abaikan jika localStorage diblokir browser
-      }
+      } catch (e) {}
     }
 
     function renderAccountsList() {
@@ -1084,17 +1130,19 @@
       document.getElementById('modeEqual').classList.toggle('hidden', mode !== 'equal');
       document.getElementById('modeItemized').classList.toggle('hidden', mode !== 'itemized');
       document.getElementById('resultBox').classList.remove('show');
-      if (mode === 'itemized') renderPeopleList();
+      if (mode === 'itemized') {
+        renderParticipants();
+        renderAssignItems();
+      }
     }
 
-    // Format pemisah ribuan otomatis pada Total Tagihan
+    // Mode 1: Bagi Rata
     const billInput = document.getElementById('billInput');
     billInput.addEventListener('input', (e) => {
       hideMessages();
       e.target.value = formatThousands(e.target.value);
     });
 
-    // Kontrol Jumlah Orang
     const peopleInput = document.getElementById('peopleInput');
     document.getElementById('minusBtn').addEventListener('click', () => {
       const val = parseInt(peopleInput.value, 10) || 1;
@@ -1109,110 +1157,186 @@
       if (!val || val < 1) peopleInput.value = 1;
     });
 
-    // Pajak & Service (Preset + Custom %)
-    const customTaxInput = document.getElementById('customTaxInput');
-    const activeTaxBadge = document.getElementById('activeTaxBadge');
+    // ====================================
+    // LANGKAH 02: SIAPA YANG IKUT?
+    // ====================================
+    function renderParticipants() {
+      document.getElementById('partCount').textContent = participants.length;
+      const grid = document.getElementById('participantsGrid');
+      grid.innerHTML = '';
 
-    function setTax(val, fromCustom = false) {
-      const parsed = Math.min(100, Math.max(0, Number(val) || 0));
-      selectedTax = Math.round(parsed * 10) / 10;
-      activeTaxBadge.textContent = `${selectedTax}%`;
-
-      let matchedPreset = false;
-      document.querySelectorAll('.tax-btn').forEach((b) => {
-        const isMatch = !fromCustom && Number(b.dataset.tax) === selectedTax;
-        if (isMatch) matchedPreset = true;
-        b.classList.toggle('active', isMatch);
+      participants.forEach((name, idx) => {
+        const c = getPersonColor(idx);
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'participant-name-input';
+        input.value = name;
+        input.placeholder = `Orang ${idx + 1}`;
+        input.style.borderColor = c.border;
+        input.style.backgroundColor = c.bg;
+        input.style.color = c.text;
+        input.addEventListener('input', (e) => {
+          participants[idx] = e.target.value;
+          updateChipLabelsOnly(idx);
+        });
+        grid.appendChild(input);
       });
-
-      if (!fromCustom && matchedPreset) {
-        customTaxInput.value = '';
-      } else if (!matchedPreset) {
-        customTaxInput.value = String(selectedTax);
-      }
     }
 
-    document.querySelectorAll('.tax-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        customTaxInput.value = '';
-        setTax(btn.dataset.tax, false);
+    // Update teks chip tanpa re-render penuh agar fokus mengetik tidak hilang
+    function updateChipLabelsOnly(pIdx) {
+      const label = getPersonLabel(pIdx);
+      document.querySelectorAll(`.owner-chip[data-person="${pIdx}"]`).forEach((btn) => {
+        btn.textContent = label;
       });
-    });
-
-    customTaxInput.addEventListener('input', () => {
-      if (customTaxInput.value === '') return;
-      document.querySelectorAll('.tax-btn').forEach((b) => b.classList.remove('active'));
-      setTax(customTaxInput.value, true);
-    });
-
-    // Update harga menu dengan pemisah ribuan titik otomatis
-    function handleItemPriceInput(inputEl, pIdx, iIdx) {
-      hideMessages();
-      const formatted = formatThousands(inputEl.value);
-      inputEl.value = formatted;
-      itemizedPeople[pIdx].items[iIdx].price = formatted;
     }
 
-    // Mode Per Menu Render
-    function renderPeopleList() {
-      const container = document.getElementById('peopleList');
+    document.getElementById('partMinusBtn').addEventListener('click', () => {
+      if (participants.length <= 1) return;
+      const removedIdx = participants.length - 1;
+      participants.pop();
+      // Hapus assignment orang yang dihapus
+      menuItems.forEach((it) => {
+        it.owners = it.owners.filter((i) => i < removedIdx);
+      });
+      renderParticipants();
+      renderAssignItems();
+    });
+
+    document.getElementById('partPlusBtn').addEventListener('click', () => {
+      participants.push(`Orang ${participants.length + 1}`);
+      renderParticipants();
+      renderAssignItems();
+    });
+
+    // ====================================
+    // LANGKAH 03: BAGI ITEM
+    // ====================================
+    function renderAssignItems() {
+      const container = document.getElementById('assignItemsList');
       container.innerHTML = '';
 
-      itemizedPeople.forEach((person, pIdx) => {
-        const card = document.createElement('div');
-        card.className = 'person-card';
+      if (menuItems.length === 0) {
+        container.innerHTML = `<div class="empty-items">Belum ada item. Scan struk di Langkah 01 atau klik <strong>+ Tambah Item Manual</strong> di bawah.</div>`;
+        return;
+      }
 
-        const hasMultipleItems = person.items.length > 1;
-        let itemsHtml = '';
-        person.items.forEach((item, iIdx) => {
-          itemsHtml += `
-            <div class="item-row ${hasMultipleItems ? 'has-delete' : ''}">
-              <input type="text" placeholder="Nama menu" value="${escapeHtml(item.name)}" oninput="itemizedPeople[${pIdx}].items[${iIdx}].name = this.value" />
-              <input type="text" class="item-price-input" inputmode="numeric" placeholder="Harga" value="${escapeHtml(item.price)}" oninput="handleItemPriceInput(this, ${pIdx}, ${iIdx})" />
-              ${hasMultipleItems ? `<button type="button" class="btn-item-del" title="Hapus menu" aria-label="Hapus menu" onclick="removeItem(${pIdx}, ${iIdx})">×</button>` : ''}
+      menuItems.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'assign-row';
+
+        const isEditing = editingItemIdx === idx;
+        let leftHtml = '';
+
+        if (isEditing) {
+          leftHtml = `
+            <div class="assign-edit-box">
+              <input type="text" id="editName-${idx}" placeholder="Nama menu" value="${escapeHtml(item.name)}" />
+              <input type="text" id="editPrice-${idx}" inputmode="numeric" placeholder="Harga" value="${escapeHtml(formatThousands(item.price))}" oninput="this.value = formatThousands(this.value)" />
+              <div class="assign-item-actions" style="margin-top:2px;">
+                <button type="button" class="btn-mini-save" onclick="saveEditItem(${idx})">Simpan</button>
+                <button type="button" class="btn-mini-cancel" onclick="cancelEditItem()">Batal</button>
+              </div>
             </div>
           `;
-        });
+        } else {
+          leftHtml = `
+            <div>
+              <div class="assign-item-name">${escapeHtml(item.name || 'Menu')}</div>
+              <div class="assign-item-price">${formatRp(item.price)}</div>
+              <div class="assign-item-actions">
+                <button type="button" class="btn-mini-edit" onclick="startEditItem(${idx})">Edit</button>
+                <button type="button" class="btn-mini-del" onclick="deleteMenuItem(${idx})">Delete</button>
+              </div>
+            </div>
+          `;
+        }
 
-        card.innerHTML = `
-          <div class="person-header">
-            <input type="text" class="person-name-input" placeholder="Nama orang" value="${escapeHtml(person.name)}" oninput="itemizedPeople[${pIdx}].name = this.value" />
-            ${itemizedPeople.length > 1 ? `
-              <button type="button" class="btn-icon-del" title="Hapus orang" aria-label="Hapus orang" onclick="removePerson(${pIdx})">
-                ${TRASH_SVG}
-              </button>
-            ` : ''}
+        const chipsHtml = participants.map((_, pIdx) => {
+          const isActive = item.owners.includes(pIdx);
+          const c = getPersonColor(pIdx);
+          const style = isActive
+            ? `border-color:${c.border}; background-color:${c.bg}; color:${c.text};`
+            : '';
+          return `<button type="button" class="owner-chip ${isActive ? 'active' : ''}" data-person="${pIdx}" style="${style}" onclick="toggleItemOwner(${idx}, ${pIdx})">${escapeHtml(getPersonLabel(pIdx))}</button>`;
+        }).join('');
+
+        const splitNote = item.owners.length > 1
+          ? `<div class="split-note">÷ ${item.owners.length} orang (${formatRp(item.price / item.owners.length)}/org)</div>`
+          : '';
+
+        row.innerHTML = `
+          ${leftHtml}
+          <div class="owner-chips">
+            ${chipsHtml}
+            ${splitNote}
           </div>
-          ${itemsHtml}
-          <button type="button" class="btn-add-small" onclick="addItem(${pIdx})">+ Tambah Menu</button>
         `;
-        container.appendChild(card);
+        container.appendChild(row);
       });
     }
 
-    function addPerson() {
-      itemizedPeople.push({ name: '', items: [{ name: '', price: '' }] });
-      renderPeopleList();
+    function toggleItemOwner(itemIdx, personIdx) {
+      hideMessages();
+      const owners = menuItems[itemIdx].owners;
+      const pos = owners.indexOf(personIdx);
+      if (pos >= 0) {
+        owners.splice(pos, 1);
+      } else {
+        owners.push(personIdx);
+      }
+      renderAssignItems();
     }
 
-    function removePerson(pIdx) {
-      itemizedPeople.splice(pIdx, 1);
-      renderPeopleList();
+    function startEditItem(idx) {
+      editingItemIdx = idx;
+      renderAssignItems();
+      const nameEl = document.getElementById(`editName-${idx}`);
+      if (nameEl) nameEl.focus();
     }
 
-    function addItem(pIdx) {
-      itemizedPeople[pIdx].items.push({ name: '', price: '' });
-      renderPeopleList();
+    function saveEditItem(idx) {
+      const nameVal = (document.getElementById(`editName-${idx}`).value || '').trim();
+      const priceVal = parseDigits(document.getElementById(`editPrice-${idx}`).value);
+      if (priceVal <= 0) {
+        showError('Masukkan harga item yang valid.');
+        return;
+      }
+      menuItems[idx].name = nameVal || 'Menu';
+      menuItems[idx].price = priceVal;
+      editingItemIdx = null;
+      hideMessages();
+      renderAssignItems();
     }
 
-    function removeItem(pIdx, iIdx) {
-      itemizedPeople[pIdx].items.splice(iIdx, 1);
-      renderPeopleList();
+    function cancelEditItem() {
+      // Jika item baru yang masih kosong Rp 0 dibatalkan, langsung hapus
+      if (editingItemIdx !== null && menuItems[editingItemIdx] && menuItems[editingItemIdx].price === 0) {
+        menuItems.splice(editingItemIdx, 1);
+      }
+      editingItemIdx = null;
+      renderAssignItems();
     }
 
-    // ==========================
-    // FITUR SCAN STRUK (AI)
-    // ==========================
+    function deleteMenuItem(idx) {
+      menuItems.splice(idx, 1);
+      if (editingItemIdx === idx) editingItemIdx = null;
+      else if (editingItemIdx !== null && editingItemIdx > idx) editingItemIdx -= 1;
+      renderAssignItems();
+    }
+
+    document.getElementById('addItemBtn').addEventListener('click', () => {
+      hideMessages();
+      menuItems.push({ name: '', price: 0, owners: [] });
+      editingItemIdx = menuItems.length - 1;
+      renderAssignItems();
+      const nameEl = document.getElementById(`editName-${editingItemIdx}`);
+      if (nameEl) nameEl.focus();
+    });
+
+    // ====================================
+    // LANGKAH 01: SCAN STRUK (AI)
+    // ====================================
     const receiptInput = document.getElementById('receiptInput');
     const scanTriggerBtn = document.getElementById('scanTriggerBtn');
     const scanBtnLabel = document.getElementById('scanBtnLabel');
@@ -1221,7 +1345,6 @@
     const scanPreviewRow = document.getElementById('scanPreviewRow');
     const scanPreviewImg = document.getElementById('scanPreviewImg');
     const scanPreviewText = document.getElementById('scanPreviewText');
-    const reviewPanel = document.getElementById('reviewPanel');
 
     scanTriggerBtn.addEventListener('click', () => {
       receiptInput.value = '';
@@ -1292,192 +1415,34 @@
 
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(data.error || 'Gagal membaca struk. Pastikan Netlify Function & API key sudah aktif.');
+          throw new Error(data.error || 'Gagal membaca struk.');
         }
 
         if (!Array.isArray(data.items) || data.items.length === 0) {
           throw new Error('Tidak ada item menu yang terdeteksi. Coba foto ulang di tempat terang & lurus.');
         }
 
-        scannedReceipt = data;
-        reviewPeopleNames = itemizedPeople.map((p, idx) => p.name.trim() || `Orang ${idx + 1}`);
-        if (reviewPeopleNames.length === 0) reviewPeopleNames = ['Orang 1', 'Orang 2'];
-
-        reviewItems = data.items.map((it) => ({
+        scannedMerchant = data.merchant || null;
+        menuItems = data.items.map((it) => ({
           name: it.qty > 1 ? `${it.name} (x${it.qty})` : it.name,
-          price: formatThousands(it.price),
-          owners: [] // Kosong = nanti user pilih siapa saja yang pesan (bisa >1 orang / sharing)
+          price: it.price,
+          owners: []
         }));
+        editingItemIdx = null;
 
-        renderReviewPanel();
-        reviewPanel.classList.add('show');
-        reviewPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        showInfo(`Berhasil mendeteksi ${reviewItems.length} item dari struk! Pilih pemilik tiap menu lalu klik Terapkan.`);
+        const infoParts = [];
+        if (scannedMerchant) infoParts.push(`<strong>${escapeHtml(scannedMerchant)}</strong>`);
+        infoParts.push(`${menuItems.length} item terdeteksi`);
+        scanPreviewText.innerHTML = infoParts.join('<br>');
+
+        renderParticipants();
+        renderAssignItems();
+        showInfo(`Berhasil mendeteksi ${menuItems.length} item! Atur nama di Langkah 02, lalu ketuk nama untuk assign tiap item di Langkah 03.`);
       } catch (err) {
         showError(err.message || 'Gagal memproses foto struk.');
       } finally {
         setScanningState(false);
       }
-    });
-
-    function renderReviewPanel() {
-      const titleEl = document.getElementById('reviewTitle');
-      const metaEl = document.getElementById('reviewMeta');
-      const listEl = document.getElementById('reviewItemsList');
-
-      titleEl.textContent = scannedReceipt && scannedReceipt.merchant
-        ? `Hasil Struk: ${scannedReceipt.merchant}`
-        : 'Hasil Baca Struk';
-
-      const metaParts = [];
-      if (scannedReceipt) {
-        if (scannedReceipt.subtotal > 0) metaParts.push(`Subtotal: <strong>${formatRp(scannedReceipt.subtotal)}</strong>`);
-        if (scannedReceipt.discount > 0) metaParts.push(`Diskon: <strong>-${formatRp(scannedReceipt.discount)}</strong>`);
-        if (scannedReceipt.service > 0) metaParts.push(`Service: <strong>${formatRp(scannedReceipt.service)}</strong>`);
-        if (scannedReceipt.tax > 0) metaParts.push(`Pajak: <strong>${formatRp(scannedReceipt.tax)}</strong>`);
-        if (scannedReceipt.total > 0) metaParts.push(`Total: <strong>${formatRp(scannedReceipt.total)}</strong>`);
-      }
-      metaEl.innerHTML = metaParts.length
-        ? metaParts.join(' · ') + '<br><small>Pilih 1 orang atau lebih jika menu dimakan bareng.</small>'
-        : '<small>Cek ulang nama & harga menu, lalu pilih pemilik tiap menu (bisa lebih dari 1 orang).</small>';
-
-      listEl.innerHTML = '';
-      reviewItems.forEach((item, idx) => {
-        const div = document.createElement('div');
-        div.className = 'review-item';
-
-        const chipsHtml = reviewPeopleNames.map((name, pIdx) => {
-          const active = item.owners.includes(pIdx) ? 'active' : '';
-          return `<button type="button" class="person-chip ${active}" onclick="toggleReviewOwner(${idx}, ${pIdx})">${escapeHtml(name)}</button>`;
-        }).join('');
-
-        div.innerHTML = `
-          <div class="review-item-top">
-            <input type="text" placeholder="Nama menu" value="${escapeHtml(item.name)}" oninput="reviewItems[${idx}].name = this.value" />
-            <input type="text" inputmode="numeric" placeholder="Harga" value="${escapeHtml(item.price)}" oninput="handleReviewPriceInput(this, ${idx})" />
-            <button type="button" class="btn-item-del" title="Hapus baris" onclick="removeReviewItem(${idx})">×</button>
-          </div>
-          <div class="chip-group">
-            <span class="chip-label">Untuk:</span>
-            ${chipsHtml}
-            <button type="button" class="btn-tiny" onclick="addReviewPerson()">+ Orang</button>
-          </div>
-        `;
-        listEl.appendChild(div);
-      });
-    }
-
-    function handleReviewPriceInput(inputEl, idx) {
-      const formatted = formatThousands(inputEl.value);
-      inputEl.value = formatted;
-      reviewItems[idx].price = formatted;
-    }
-
-    function toggleReviewOwner(itemIdx, personIdx) {
-      const owners = reviewItems[itemIdx].owners;
-      const pos = owners.indexOf(personIdx);
-      if (pos >= 0) {
-        owners.splice(pos, 1);
-      } else {
-        owners.push(personIdx);
-      }
-      renderReviewPanel();
-    }
-
-    function addReviewPerson() {
-      const nextNum = reviewPeopleNames.length + 1;
-      reviewPeopleNames.push(`Orang ${nextNum}`);
-      renderReviewPanel();
-    }
-
-    function removeReviewItem(idx) {
-      reviewItems.splice(idx, 1);
-      renderReviewPanel();
-    }
-
-    document.getElementById('addReviewItemBtn').addEventListener('click', () => {
-      reviewItems.push({ name: '', price: '', owners: [] });
-      renderReviewPanel();
-    });
-
-    function closeReviewPanel() {
-      reviewPanel.classList.remove('show');
-    }
-    document.getElementById('closeReviewBtn').addEventListener('click', closeReviewPanel);
-    document.getElementById('cancelScanBtn').addEventListener('click', closeReviewPanel);
-
-    document.getElementById('applyScanBtn').addEventListener('click', () => {
-      hideMessages();
-      const validItems = reviewItems.filter((it) => parseDigits(it.price) > 0);
-      if (validItems.length === 0) {
-        showError('Tidak ada menu dengan harga valid untuk diterapkan.');
-        return;
-      }
-
-      const newPeople = reviewPeopleNames.map((name, idx) => {
-        const defaultName = itemizedPeople[idx] ? itemizedPeople[idx].name : name;
-        return {
-          name: defaultName || name,
-          items: []
-        };
-      });
-
-      const unassignedItems = [];
-
-      validItems.forEach((it) => {
-        const totalPrice = parseDigits(it.price);
-        const menuName = (it.name || 'Menu').trim();
-        if (it.owners.length === 0) {
-          unassignedItems.push({ name: menuName, price: formatThousands(totalPrice) });
-        } else if (it.owners.length === 1) {
-          newPeople[it.owners[0]].items.push({
-            name: menuName,
-            price: formatThousands(totalPrice)
-          });
-        } else {
-          // Menu bareng: bagi rata ke semua pemilik yang dipilih
-          const share = Math.round(totalPrice / it.owners.length);
-          it.owners.forEach((pIdx) => {
-            newPeople[pIdx].items.push({
-              name: `${menuName} (patungan ${it.owners.length})`,
-              price: formatThousands(share)
-            });
-          });
-        }
-      });
-
-      // Jika ada menu yang belum dipilih pemiliknya, taruh ke Orang 1 agar nominalnya tidak hilang
-      if (unassignedItems.length > 0) {
-        newPeople[0].items.push(...unassignedItems);
-      }
-
-      newPeople.forEach((p) => {
-        if (p.items.length === 0) p.items.push({ name: '', price: '' });
-      });
-
-      itemizedPeople = newPeople;
-      renderPeopleList();
-
-      // Auto-sesuaikan pajak & service jika terdeteksi di struk
-      if (scannedReceipt) {
-        const baseAfterDiscount = Math.max(0, (scannedReceipt.subtotal || 0) - (scannedReceipt.discount || 0));
-        const extraCharges = (scannedReceipt.service || 0) + (scannedReceipt.tax || 0);
-        if (extraCharges > 0 && baseAfterDiscount > 0) {
-          const pct = Math.round((extraCharges / baseAfterDiscount) * 1000) / 10;
-          setTax(pct, true);
-          document.querySelectorAll('.tax-btn').forEach((b) => b.classList.remove('active'));
-        } else if (scannedReceipt.tax_percent > 0) {
-          setTax(scannedReceipt.tax_percent, false);
-        }
-      }
-
-      closeReviewPanel();
-      showInfo(
-        unassignedItems.length > 0
-          ? `${validItems.length} menu diterapkan! (${unassignedItems.length} menu belum dipilih pemiliknya dimasukkan ke ${newPeople[0].name}).`
-          : `${validItems.length} menu berhasil diterapkan ke daftar patungan!`
-      );
-      document.getElementById('peopleList').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
     // Susun info multi rekening untuk HTML & WhatsApp
@@ -1520,23 +1485,18 @@
       const transfer = getTransferInfo();
 
       if (currentMode === 'equal') {
-        const subtotal = parseDigits(billInput.value);
-        if (subtotal <= 0) {
+        const total = parseDigits(billInput.value);
+        if (total <= 0) {
           showError('Masukkan nominal Total Tagihan terlebih dahulu.');
           billInput.focus();
           return;
         }
         const people = Math.max(1, parseInt(peopleInput.value, 10) || 1);
         peopleInput.value = people;
-
-        const taxAmount = subtotal * (selectedTax / 100);
-        const total = subtotal + taxAmount;
         const perPerson = total / people;
 
         resultContent.innerHTML = `
-          <div class="result-row"><span>Subtotal</span><strong>${formatRp(subtotal)}</strong></div>
-          <div class="result-row"><span>Pajak &amp; Service (${selectedTax}%)</span><strong>${formatRp(taxAmount)}</strong></div>
-          <div class="result-row"><span>Total Akhir</span><strong>${formatRp(total)}</strong></div>
+          <div class="result-row"><span>Total Tagihan</span><strong>${formatRp(total)}</strong></div>
           <div class="result-row"><span>Jumlah Orang</span><strong>${people} orang</strong></div>
           <div class="divider"></div>
           <div class="per-person-label">Bayar per Orang</div>
@@ -1547,67 +1507,73 @@
         latestMessage = [
           '*Rincian Patungan (Split Bill)*',
           '',
-          `Subtotal: ${formatRp(subtotal)}`,
-          `Pajak & Service (${selectedTax}%): ${formatRp(taxAmount)}`,
-          `*Total Akhir: ${formatRp(total)}*`,
+          `*Total Tagihan: ${formatRp(total)}*`,
           `Jumlah Orang: ${people} orang`,
           '',
           `*Bayar per Orang: ${formatRp(perPerson)}*`,
           ...transfer.waLines
         ].join('\n');
       } else {
-        let grandSubtotal = 0;
-        let detailHtml = '';
-        let waLines = ['*Rincian Patungan (Per Menu)*', ''];
+        const validItems = menuItems.filter((it) => it.price > 0);
+        if (validItems.length === 0) {
+          showError('Belum ada item. Scan struk dulu atau tambah item manual di Langkah 03.');
+          return;
+        }
 
-        itemizedPeople.forEach((person, idx) => {
-          const name = person.name.trim() || `Orang ${idx + 1}`;
-          let pSub = 0;
-          let itemNotes = [];
+        const unassigned = validItems.filter((it) => it.owners.length === 0);
+        if (unassigned.length > 0) {
+          showError(`Masih ada ${unassigned.length} item yang belum di-assign ke siapa pun. Ketuk nama orang di Langkah 03 terlebih dahulu.`);
+          return;
+        }
 
-          person.items.forEach((it) => {
-            const price = parseDigits(it.price);
-            if (price > 0) {
-              pSub += price;
-              itemNotes.push(`${it.name.trim() || 'Menu'} (${formatRp(price)})`);
+        const totals = participants.map(() => 0);
+        const notes = participants.map(() => []);
+        let grandTotal = 0;
+
+        validItems.forEach((it) => {
+          const share = it.price / it.owners.length;
+          grandTotal += it.price;
+          const labelBase = it.name || 'Menu';
+          it.owners.forEach((pIdx) => {
+            if (pIdx < totals.length) {
+              totals[pIdx] += share;
+              const suffix = it.owners.length > 1 ? ` (÷${it.owners.length})` : '';
+              notes[pIdx].push(`${labelBase}${suffix} (${formatRp(share)})`);
             }
           });
+        });
 
-          const pTax = pSub * (selectedTax / 100);
-          const pTotal = pSub + pTax;
-          grandSubtotal += pSub;
+        let detailHtml = '';
+        let waLines = [
+          scannedMerchant ? `*Rincian Patungan — ${scannedMerchant}*` : '*Rincian Patungan (Per Menu)*',
+          ''
+        ];
+
+        participants.forEach((_, idx) => {
+          const name = getPersonLabel(idx);
+          const pTotal = totals[idx];
+          const pNotes = notes[idx];
 
           detailHtml += `
             <div class="result-row">
-              <span><strong>${escapeHtml(name)}</strong><br><small style="color:#64748b">${itemNotes.length ? escapeHtml(itemNotes.join(', ')) : 'Belum ada menu'}</small></span>
+              <span><strong>${escapeHtml(name)}</strong><br><small style="color:#64748b">${pNotes.length ? escapeHtml(pNotes.join(', ')) : 'Tidak ada item'}</small></span>
               <strong style="color:#000000; white-space:nowrap;">${formatRp(pTotal)}</strong>
             </div>
           `;
 
           waLines.push(`*${name}*: ${formatRp(pTotal)}`);
-          if (itemNotes.length) waLines.push(`   _${itemNotes.join(', ')}_`);
+          if (pNotes.length) waLines.push(`   _${pNotes.join(', ')}_`);
         });
-
-        if (grandSubtotal <= 0) {
-          showError('Masukkan minimal satu harga menu untuk menghitung patungan.');
-          return;
-        }
-
-        const grandTax = grandSubtotal * (selectedTax / 100);
-        const grandTotal = grandSubtotal + grandTax;
 
         resultContent.innerHTML = `
           ${detailHtml}
           <div class="divider"></div>
-          <div class="result-row"><span>Subtotal Keseluruhan</span><strong>${formatRp(grandSubtotal)}</strong></div>
-          <div class="result-row"><span>Pajak &amp; Service (${selectedTax}%)</span><strong>${formatRp(grandTax)}</strong></div>
-          <div class="per-person-label" style="margin-top:8px;">Total Keseluruhan</div>
+          <div class="per-person-label">Total Keseluruhan</div>
           <div class="per-person-value">${formatRp(grandTotal)}</div>
           ${transfer.html}
         `;
 
-        waLines.push('', `Pajak & Service (${selectedTax}%): ${formatRp(grandTax)}`);
-        waLines.push(`*Total Keseluruhan: ${formatRp(grandTotal)}*`);
+        waLines.push('', `*Total Keseluruhan: ${formatRp(grandTotal)}*`);
         waLines.push(...transfer.waLines);
         latestMessage = waLines.join('\n');
       }
@@ -1625,21 +1591,19 @@
         billInput.value = '';
         peopleInput.value = 2;
       } else {
-        itemizedPeople = [
-          { name: '', items: [{ name: '', price: '' }] },
-          { name: '', items: [{ name: '', price: '' }] }
-        ];
-        scannedReceipt = null;
-        reviewItems = [];
-        closeReviewPanel();
+        participants = ['Orang 1', 'Orang 2'];
+        menuItems = [];
+        editingItemIdx = null;
+        scannedMerchant = null;
         scanPreviewRow.classList.remove('show');
-        renderPeopleList();
+        renderParticipants();
+        renderAssignItems();
       }
       document.getElementById('resultBox').classList.remove('show');
       latestMessage = '';
     });
 
-    // Salin ke Clipboard (prioritaskan Clipboard API modern, fallback ke execCommand)
+    // Salin ke Clipboard
     const copyBtn = document.getElementById('copyBtn');
     copyBtn.addEventListener('click', async () => {
       if (!latestMessage) return;
@@ -1659,9 +1623,7 @@
           onSuccess();
           return;
         }
-      } catch {
-        // Lanjut ke fallback execCommand
-      }
+      } catch {}
 
       const ta = document.createElement('textarea');
       ta.value = latestMessage;
@@ -1675,13 +1637,16 @@
       try {
         document.execCommand('copy');
         onSuccess();
-      } catch (err) {
+      } catch {
         showError('Gagal menyalin teks ke clipboard.');
       } finally {
         document.body.removeChild(ta);
       }
     });
+
+    // Inisialisasi tampilan awal
+    renderParticipants();
+    renderAssignItems();
   </script>
-  <!-- v3 -->
 </body>
 </html>
