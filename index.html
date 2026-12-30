@@ -577,6 +577,55 @@
       color: #64748b;
     }
 
+    .charges-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .charges-box.show {
+      display: block;
+    }
+
+    .charges-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .charge-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+
+    .charges-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .charges-edit-grid label {
+      font-size: 10.5px;
+      margin-bottom: 3px;
+      color: #475569;
+    }
+
+    .charges-edit-grid input {
+      padding: 7px 8px !important;
+      font-size: 12px !important;
+      border-radius: 8px !important;
+    }
+
     .btn-add-small {
       width: 100%;
       padding: 9px;
@@ -924,6 +973,7 @@
             <span>Siapa Bayar?</span>
           </div>
           <div id="assignItemsList"></div>
+          <div class="charges-box" id="chargesBox"></div>
           <button type="button" class="btn-add-small" style="border-color:#1e3a5f; color:#1e3a5f;" id="addItemBtn">
             + Tambah Item Manual
           </button>
@@ -994,6 +1044,8 @@
     let menuItems = []; // [{ name, price, owners: [0, 1] }]
     let editingItemIdx = null;
     let scannedMerchant = null;
+    let scannedCharges = { discount: 0, service: 0, tax: 0 };
+    let editingCharges = false;
 
     let paymentAccounts = [
       { bank: '', number: '', holder: '' }
@@ -1423,6 +1475,12 @@
         }
 
         scannedMerchant = data.merchant || null;
+        scannedCharges = {
+          discount: Math.max(0, Math.round(Number(data.discount) || 0)),
+          service: Math.max(0, Math.round(Number(data.service) || 0)),
+          tax: Math.max(0, Math.round(Number(data.tax) || 0))
+        };
+        editingCharges = false;
         menuItems = data.items.map((it) => ({
           name: it.qty > 1 ? `${it.name} (x${it.qty})` : it.name,
           price: it.price,
@@ -1433,17 +1491,85 @@
         const infoParts = [];
         if (scannedMerchant) infoParts.push(`<strong>${escapeHtml(scannedMerchant)}</strong>`);
         infoParts.push(`${menuItems.length} item terdeteksi`);
+        const chargeBits = [];
+        if (scannedCharges.discount > 0) chargeBits.push(`Diskon -${formatRp(scannedCharges.discount)}`);
+        if (scannedCharges.service > 0) chargeBits.push(`Service ${formatRp(scannedCharges.service)}`);
+        if (scannedCharges.tax > 0) chargeBits.push(`Pajak ${formatRp(scannedCharges.tax)}`);
+        if (chargeBits.length) infoParts.push(`<small style="color:#475569">${chargeBits.join(' · ')}</small>`);
         scanPreviewText.innerHTML = infoParts.join('<br>');
 
         renderParticipants();
         renderAssignItems();
-        showInfo(`Berhasil mendeteksi ${menuItems.length} item! Atur nama di Langkah 02, lalu ketuk nama untuk assign tiap item di Langkah 03.`);
+        renderChargesBox();
+        showInfo(`Berhasil mendeteksi ${menuItems.length} item${chargeBits.length ? ' + pajak/service' : ''}! Atur nama di Langkah 02, lalu ketuk nama untuk assign tiap item di Langkah 03.`);
       } catch (err) {
         showError(err.message || 'Gagal memproses foto struk.');
       } finally {
         setScanningState(false);
       }
     });
+
+    function renderChargesBox() {
+      const box = document.getElementById('chargesBox');
+      const hasAny = scannedCharges.discount > 0 || scannedCharges.service > 0 || scannedCharges.tax > 0;
+      if (!hasAny && !editingCharges) {
+        box.classList.remove('show');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.add('show');
+      if (editingCharges) {
+        box.innerHTML = `
+          <div class="charges-head">
+            <span>Ubah Biaya Tambahan Struk</span>
+            <button type="button" class="btn-mini-save" onclick="saveChargesEdit()">Simpan</button>
+          </div>
+          <div class="charges-edit-grid">
+            <div>
+              <label for="chgDiscount">Diskon</label>
+              <input type="text" id="chgDiscount" inputmode="numeric" value="${escapeHtml(formatThousands(scannedCharges.discount))}" oninput="this.value = formatThousands(this.value)" />
+            </div>
+            <div>
+              <label for="chgService">Service</label>
+              <input type="text" id="chgService" inputmode="numeric" value="${escapeHtml(formatThousands(scannedCharges.service))}" oninput="this.value = formatThousands(this.value)" />
+            </div>
+            <div>
+              <label for="chgTax">Pajak</label>
+              <input type="text" id="chgTax" inputmode="numeric" value="${escapeHtml(formatThousands(scannedCharges.tax))}" oninput="this.value = formatThousands(this.value)" />
+            </div>
+          </div>
+        `;
+      } else {
+        let lines = '';
+        if (scannedCharges.discount > 0) {
+          lines += `<div class="charge-line"><span>Diskon struk</span><strong style="color:#059669;">-${formatRp(scannedCharges.discount)}</strong></div>`;
+        }
+        if (scannedCharges.service > 0) {
+          lines += `<div class="charge-line"><span>Service charge</span><strong>${formatRp(scannedCharges.service)}</strong></div>`;
+        }
+        if (scannedCharges.tax > 0) {
+          lines += `<div class="charge-line"><span>Pajak (PB1 / PPN)</span><strong>${formatRp(scannedCharges.tax)}</strong></div>`;
+        }
+        box.innerHTML = `
+          <div class="charges-head">
+            <span>Otomatis dari struk (dibagi proporsional)</span>
+            <button type="button" class="btn-mini-edit" onclick="editingCharges = true; renderChargesBox();">Edit</button>
+          </div>
+          ${lines}
+        `;
+      }
+    }
+
+    function saveChargesEdit() {
+      scannedCharges = {
+        discount: parseDigits(document.getElementById('chgDiscount').value),
+        service: parseDigits(document.getElementById('chgService').value),
+        tax: parseDigits(document.getElementById('chgTax').value)
+      };
+      editingCharges = false;
+      renderChargesBox();
+    }
 
     // Susun info multi rekening untuk HTML & WhatsApp
     function getTransferInfo() {
@@ -1528,11 +1654,11 @@
 
         const totals = participants.map(() => 0);
         const notes = participants.map(() => []);
-        let grandTotal = 0;
+        let itemsSubtotal = 0;
 
         validItems.forEach((it) => {
           const share = it.price / it.owners.length;
-          grandTotal += it.price;
+          itemsSubtotal += it.price;
           const labelBase = it.name || 'Menu';
           it.owners.forEach((pIdx) => {
             if (pIdx < totals.length) {
@@ -1543,6 +1669,11 @@
           });
         });
 
+        const netDiscount = scannedCharges.discount || 0;
+        const netService = scannedCharges.service || 0;
+        const netTax = scannedCharges.tax || 0;
+        const grandTotal = Math.max(0, itemsSubtotal - netDiscount + netService + netTax);
+
         let detailHtml = '';
         let waLines = [
           scannedMerchant ? `*Rincian Patungan — ${scannedMerchant}*` : '*Rincian Patungan (Per Menu)*',
@@ -1551,7 +1682,9 @@
 
         participants.forEach((_, idx) => {
           const name = getPersonLabel(idx);
-          const pTotal = totals[idx];
+          const pSub = totals[idx];
+          const ratio = itemsSubtotal > 0 ? pSub / itemsSubtotal : 0;
+          const pTotal = Math.max(0, pSub - netDiscount * ratio + netService * ratio + netTax * ratio);
           const pNotes = notes[idx];
 
           detailHtml += `
@@ -1565,15 +1698,38 @@
           if (pNotes.length) waLines.push(`   _${pNotes.join(', ')}_`);
         });
 
+        let summaryHtml = '';
+        const summaryWa = [];
+        if (netDiscount > 0 || netService > 0 || netTax > 0) {
+          summaryHtml += `<div class="divider"></div>`;
+          summaryHtml += `<div class="result-row"><span>Subtotal Menu</span><strong>${formatRp(itemsSubtotal)}</strong></div>`;
+          summaryWa.push('', `Subtotal Menu: ${formatRp(itemsSubtotal)}`);
+          if (netDiscount > 0) {
+            summaryHtml += `<div class="result-row"><span>Diskon</span><strong style="color:#059669;">-${formatRp(netDiscount)}</strong></div>`;
+            summaryWa.push(`Diskon: -${formatRp(netDiscount)}`);
+          }
+          if (netService > 0) {
+            summaryHtml += `<div class="result-row"><span>Service Charge</span><strong>${formatRp(netService)}</strong></div>`;
+            summaryWa.push(`Service Charge: ${formatRp(netService)}`);
+          }
+          if (netTax > 0) {
+            summaryHtml += `<div class="result-row"><span>Pajak (PB1 / PPN)</span><strong>${formatRp(netTax)}</strong></div>`;
+            summaryWa.push(`Pajak (PB1 / PPN): ${formatRp(netTax)}`);
+          }
+        } else {
+          summaryWa.push('');
+        }
+
         resultContent.innerHTML = `
           ${detailHtml}
+          ${summaryHtml}
           <div class="divider"></div>
           <div class="per-person-label">Total Keseluruhan</div>
           <div class="per-person-value">${formatRp(grandTotal)}</div>
           ${transfer.html}
         `;
 
-        waLines.push('', `*Total Keseluruhan: ${formatRp(grandTotal)}*`);
+        waLines.push(...summaryWa, `*Total Keseluruhan: ${formatRp(grandTotal)}*`);
         waLines.push(...transfer.waLines);
         latestMessage = waLines.join('\n');
       }
@@ -1595,9 +1751,12 @@
         menuItems = [];
         editingItemIdx = null;
         scannedMerchant = null;
+        scannedCharges = { discount: 0, service: 0, tax: 0 };
+        editingCharges = false;
         scanPreviewRow.classList.remove('show');
         renderParticipants();
         renderAssignItems();
+        renderChargesBox();
       }
       document.getElementById('resultBox').classList.remove('show');
       latestMessage = '';
@@ -1647,6 +1806,7 @@
     // Inisialisasi tampilan awal
     renderParticipants();
     renderAssignItems();
+    renderChargesBox();
   </script>
 </body>
 </html>
